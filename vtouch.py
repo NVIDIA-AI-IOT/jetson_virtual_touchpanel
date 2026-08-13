@@ -42,7 +42,7 @@ class vtouch(object):
 
     def set_mouse_percent(self, percent_x, percent_y):
         print("vtouch.set_mouse_percent()")
-        self.set_mouse_coord(width * percent_x, height * percent_y)
+        self.set_mouse_coord(self.screen_width * percent_x, self.screen_height * percent_y)
 
     def move_mouse_by(self, delta_x, delta_y):
         print("vtouch.move_mouse_by()")
