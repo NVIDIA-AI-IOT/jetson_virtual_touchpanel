@@ -26,7 +26,7 @@ class preprocessdata:
         self.num_parts = num_parts
         self.text = "no hand"
         self.num_frames = 4
-        self.prev_queue = [ self.num_frames ]*self.num_frames
+        self.prev_queue = [0]*self.num_frames
         
     def svm_accuracy(self, test_predicted, labels_test):
         """"
@@ -112,7 +112,10 @@ class preprocessdata:
         org = (50, 50)
         thickness = 2
         fontScale = 0.5
-        no_frames = 4
+        # Maintain a rolling window of the last N gesture labels.
+        self.prev_queue.pop(0)
+        self.prev_queue.append(int(gesture_joints))
+
         if self.prev_queue == [1]* self.num_frames:
             self.text = gesture_type[0]
         elif self.prev_queue == [2]* self.num_frames:
